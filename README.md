@@ -48,57 +48,57 @@ The current implementation processes **text transcripts**, not raw audio. It is 
 
 Client
 
-&#x20; |
+  |
 
-&#x20; v
+  v
 
 FastAPI /analyze
 
-&#x20; |
+  |
 
-&#x20; v
+  v
 
 Input Validation
 
-&#x20; |
+  |
 
-&#x20; v
+  v
 
 Transcript Processing
 
-&#x20; |
+  |
 
-&#x20; v
+  v
 
 Policy Detection
 
-&#x20; |
+  |
 
-&#x20; v
+  v
 
 Risk Scoring
 
-&#x20; |
+  |
 
-&#x20; v
+  v
 
 Invariant Verification
 
-&#x20; |
+  |
 
-&#x20; v
+  v
 
 PII Redaction
 
-&#x20; |
+  |
 
-&#x20; v
+  v
 
 SQLite Persistence
 
-&#x20; |
+  |
 
-&#x20; v
+  v
 
 Analysis Response
 
@@ -313,31 +313,30 @@ Example request:
 
 {
 
-&#x20; "call\_id": "CALL-001",
+  "call_id": "CALL-001",
 
-&#x20; "agent\_id": "AGENT-001",
+  "agent_id": "AGENT-001",
 
-&#x20; "customer\_id": "CUSTOMER-001",
+  "customer_id": "CUSTOMER-001",
 
-&#x20; "transcript": \[
+  "transcript": [
 
-&#x20;   {
+    {
 
-&#x20;     "speaker": "customer",
+      "speaker": "customer",
 
-&#x20;     "text": "Can you explain the investment?"
+      "text": "Can you explain the investment?"
 
-&#x20;   },
+    },
 
-&#x20;   {
+    {
 
-&#x20;     "speaker": "agent",
+      "speaker": "agent",
+      "text": "I guarantee you will earn 20 percent returns."
 
-&#x20;     "text": "I guarantee you will earn 20 percent returns."
+    }
 
-&#x20;   }
-
-&#x20; ]
+  ]
 
 }
 
@@ -353,41 +352,39 @@ Example response:
 
 {
 
-&#x20; "status": "ANALYZED",
+  "status": "ANALYZED",
 
-&#x20; "call\_id": "CALL-001",
+  "call_id": "CALL-001",
 
-&#x20; "message\_count": 2,
+  "message_count": 2,
 
-&#x20; "violations": \[
+  "violations": [
 
-&#x20;   {
+    {
 
-&#x20;     "policy\_id": "POL-001",
+      "policy_id": "POL-001",
 
-&#x20;     "category": "Guaranteed Financial Returns",
+      "category": "Guaranteed Financial Returns",
 
-&#x20;     "severity": "Critical",
+      "severity": "Critical",
 
-&#x20;     "speaker": "agent",
+      "evidence": "I guarantee you will earn 20 percent returns.",
 
-&#x20;     "evidence": "I guarantee you will earn 20 percent returns.",
+      "description": "Agent makes unsupported guarantees about financial returns or investment outcomes."
 
-&#x20;     "description": "Agent makes unsupported guarantees about financial returns or investment outcomes."
+    }
 
-&#x20;   }
+  ],
 
-&#x20; ],
+  "risk_score": 40,
 
-&#x20; "risk\_score": 40,
+  "risk_level": "CRITICAL",
 
-&#x20; "risk\_level": "CRITICAL",
+  "compliant": false,
 
-&#x20; "compliant": false,
+  "requires_escalation": true,
 
-&#x20; "requires\_escalation": true,
-
-&#x20; "message": "Conversation analyzed and persisted successfully."
+  "message": "Conversation analyzed and persisted successfully."
 
 }
 
@@ -480,22 +477,14 @@ Recorded local policy-engine benchmark:
 
 
 | Metric | Result |
-
 |---|---:|
-
-| Average latency | 0.0213 ms |
-
-| P50 latency | 0.0207 ms |
-
-| P95 latency | 0.0293 ms |
-
-| P99 latency | 0.0462 ms |
-
-| Throughput | 46,386.77 analyses/sec |
-
-| Peak traced memory | 2.03 KB |
-
-
+| Average latency | 0.0332 ms |
+| P50 latency | 0.0289 ms |
+| P95 latency | 0.0617 ms |
+| P99 latency | 0.0931 ms |
+| Throughput | 29,719.40 analyses/sec |
+| Current traced allocation | 0.03 KB |
+| Peak traced allocation | 2.03 KB |
 
 These are measurements from a local, single-process policy-engine benchmark. They exclude HTTP, SQLite, network, and concurrent-request overhead. Memory figures represent traced Python allocation deltas, not total process memory. Results are environment-dependent and are not production capacity guarantees.
 
