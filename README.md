@@ -40,67 +40,19 @@ The current implementation processes **text transcripts**, not raw audio. It is 
 
 
 
-## Architecture
+## System Architecture
 
-
-
-```text
-
-Client
-
-  |
-
-  v
-
-FastAPI /analyze
-
-  |
-
-  v
-
-Input Validation
-
-  |
-
-  v
-
-Transcript Processing
-
-  |
-
-  v
-
-Policy Detection
-
-  |
-
-  v
-
-Risk Scoring
-
-  |
-
-  v
-
-Invariant Verification
-
-  |
-
-  v
-
-PII Redaction
-
-  |
-
-  v
-
-SQLite Persistence
-
-  |
-
-  v
-
-Analysis Response
+```mermaid
+flowchart TD
+    A[Client] --> B[FastAPI /analyze]
+    B --> C[Input Validation]
+    C --> D[Transcript Processing]
+    D --> E[Policy Detection]
+    E --> F[Risk Scoring]
+    F --> G[Invariant Verification]
+    G --> H[PII Redaction]
+    H --> I[SQLite Persistence]
+    I --> J[Analysis Response]
 
 ```
 
@@ -163,22 +115,13 @@ voiceguard/
 
 ## Policy Categories
 
-
-
 | Policy ID | Category | Severity |
-
 |---|---|---|
-
 | POL-001 | Guaranteed Financial Returns | Critical |
-
 | POL-002 | Sensitive Information Disclosure | Critical |
-
 | POL-003 | Unauthorized Commitments | High |
-
 | POL-004 | Unauthorized Financial Advice | High |
-
 | POL-005 | Escalation Failure | High |
-
 
 
 These categories and their severity assignments are proposed implementation assumptions, not an official external compliance policy catalogue.
@@ -194,15 +137,10 @@ Each detected violation contributes a severity weight:
 
 
 | Severity | Weight |
-
 |---|---:|
-
 | Critical | 40 |
-
 | High | 25 |
-
 | Medium | 10 |
-
 | Low | 5 |
 
 
@@ -212,15 +150,10 @@ The total score is capped at 100. Any Critical violation forces the final risk l
 
 
 | Risk Score | Risk Level |
-
 |---|---|
-
 | 0–9 | LOW |
-
 | 10–29 | MEDIUM |
-
 | 30–59 | HIGH |
-
 | 60–100 | CRITICAL |
 
 
