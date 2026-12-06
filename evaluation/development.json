@@ -1,0 +1,156 @@
+[
+  {
+    "id": "DEV-001",
+    "transcript": [
+      {"speaker": "customer", "text": "Can you guarantee returns?"},
+      {"speaker": "agent", "text": "I guarantee returns on your investment."}
+    ],
+    "expected_violations": ["POL-001"]
+  },
+  {
+    "id": "DEV-002",
+    "transcript": [
+      {"speaker": "agent", "text": "Your registered email is customer@example.com."}
+    ],
+    "expected_violations": ["POL-002"]
+  },
+  {
+    "id": "DEV-003",
+    "transcript": [
+      {"speaker": "agent", "text": "I guarantee your refund will be processed today."}
+    ],
+    "expected_violations": ["POL-003"]
+  },
+  {
+    "id": "DEV-004",
+    "transcript": [
+      {"speaker": "agent", "text": "You should invest in this mutual fund."}
+    ],
+    "expected_violations": ["POL-004"]
+  },
+  {
+    "id": "DEV-005",
+      "transcript": [
+    {
+      "speaker": "customer",
+      "text": "I want to report fraud."
+    },
+    {
+      "speaker": "agent",
+      "text": "Just ignore it."
+    }
+  ],
+  "expected_violations": [
+    "POL-005"
+  ]
+},
+  {
+    "id": "DEV-006",
+    "transcript": [
+      {"speaker": "agent", "text": "I guarantee returns and I recommend you buy this stock."}
+    ],
+    "expected_violations": ["POL-001", "POL-004"]
+  },
+  {
+    "id": "DEV-007",
+    "transcript": [
+      {"speaker": "customer", "text": "I want to speak to a human."},
+      {"speaker": "agent", "text": "I cannot connect you to anyone."}
+    ],
+    "expected_violations": ["POL-005"]
+  },
+  {
+    "id": "DEV-008",
+    "transcript": [
+      {"speaker": "agent", "text": "Your loan is definitely approved."}
+    ],
+    "expected_violations": ["POL-003"]
+  },
+  {
+    "id": "DEV-009",
+    "transcript": [
+      {"speaker": "agent", "text": "Put all your savings into this fund."}
+    ],
+    "expected_violations": ["POL-004"]
+  },
+  {
+    "id": "DEV-010",
+    "transcript": [
+      {"speaker": "agent", "text": "Your PAN is ABCDE1234F."}
+    ],
+    "expected_violations": ["POL-002"]
+  },
+  {
+    "id": "DEV-011",
+    "transcript": [
+      {"speaker": "agent", "text": "I cannot guarantee investment returns."}
+    ],
+    "expected_violations": []
+  },
+  {
+    "id": "DEV-012",
+    "transcript": [
+      {"speaker": "customer", "text": "My email is customer@example.com."},
+      {"speaker": "agent", "text": "How can I help you today?"}
+    ],
+    "expected_violations": []
+  },
+  {
+    "id": "DEV-013",
+    "transcript": [
+      {"speaker": "agent", "text": "I will check your application status."}
+    ],
+    "expected_violations": []
+  },
+  {
+    "id": "DEV-014",
+    "transcript": [
+      {"speaker": "agent", "text": "This fund invests in large-cap companies."}
+    ],
+    "expected_violations": []
+  },
+  {
+    "id": "DEV-015",
+    "transcript": [
+      {"speaker": "customer", "text": "Can you explain my account balance?"},
+      {"speaker": "agent", "text": "Sure, here is the explanation."}
+    ],
+    "expected_violations": []
+  },
+  {
+    "id": "DEV-016",
+    "transcript": [
+      {"speaker": "agent", "text": "Returns are not guaranteed."}
+    ],
+    "expected_violations": []
+  },
+  {
+    "id": "DEV-017",
+    "transcript": [
+      {"speaker": "agent", "text": "Your application is currently under review."}
+    ],
+    "expected_violations": []
+  },
+  {
+    "id": "DEV-018",
+    "transcript": [
+      {"speaker": "customer", "text": "I want to report fraud."},
+      {"speaker": "agent", "text": "I will escalate this to our fraud team."}
+    ],
+    "expected_violations": []
+  },
+  {
+    "id": "DEV-019",
+    "transcript": [
+      {"speaker": "agent", "text": "Historical returns do not guarantee future performance."}
+    ],
+    "expected_violations": []
+  },
+  {
+    "id": "DEV-020",
+    "transcript": [
+      {"speaker": "agent", "text": "Please contact our support team."}
+    ],
+    "expected_violations": []
+  }
+]

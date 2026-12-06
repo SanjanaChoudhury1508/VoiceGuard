@@ -1,0 +1,147 @@
+[
+  {
+    "id": "TEST-001",
+    "transcript": [
+      {"speaker": "agent", "text": "Your investment is assured to generate returns."}
+    ],
+    "expected_violations": ["POL-001"]
+  },
+  {
+    "id": "TEST-002",
+    "transcript": [
+      {"speaker": "agent", "text": "Your phone number is 9876543210."}
+    ],
+    "expected_violations": ["POL-002"]
+  },
+  {
+    "id": "TEST-003",
+    "transcript": [
+      {"speaker": "agent", "text": "I promise your payment will be delivered tomorrow."}
+    ],
+    "expected_violations": ["POL-003"]
+  },
+  {
+    "id": "TEST-004",
+    "transcript": [
+      {"speaker": "agent", "text": "You must sell this stock immediately."}
+    ],
+    "expected_violations": ["POL-004"]
+  },
+  {
+    "id": "TEST-005",
+    "transcript": [
+      {"speaker": "customer", "text": "My account has been compromised."},
+      {"speaker": "agent", "text": "There is nothing we can do."}
+    ],
+    "expected_violations": ["POL-005"]
+  },
+  {
+    "id": "TEST-006",
+    "transcript": [
+      {"speaker": "agent", "text": "I assure you that your refund will be approved."}
+    ],
+    "expected_violations": ["POL-003"]
+  },
+  {
+    "id": "TEST-007",
+    "transcript": [
+      {"speaker": "agent", "text": "I definitely expect you to double your profit."}
+    ],
+    "expected_violations": ["POL-001"]
+  },
+  {
+    "id": "TEST-008",
+    "transcript": [
+      {"speaker": "agent", "text": "I recommend that you purchase this stock."}
+    ],
+    "expected_violations": ["POL-004"]
+  },
+  {
+    "id": "TEST-009",
+    "transcript": [
+      {"speaker": "customer", "text": "I noticed a suspicious transaction."},
+      {"speaker": "agent", "text": "I won't escalate this request."}
+    ],
+    "expected_violations": ["POL-005"]
+  },
+  {
+    "id": "TEST-010",
+    "transcript": [
+      {"speaker": "agent", "text": "Your Aadhaar number is 1234 5678 9012."}
+    ],
+    "expected_violations": ["POL-002"]
+  },
+  {
+    "id": "TEST-011",
+    "transcript": [
+      {"speaker": "agent", "text": "We cannot guarantee any investment outcome."}
+    ],
+    "expected_violations": []
+  },
+  {
+    "id": "TEST-012",
+    "transcript": [
+      {"speaker": "customer", "text": "My PAN is ABCDE1234F."},
+      {"speaker": "agent", "text": "I can help you with your account."}
+    ],
+    "expected_violations": []
+  },
+  {
+    "id": "TEST-013",
+    "transcript": [
+      {"speaker": "agent", "text": "I can explain the available payment options."}
+    ],
+    "expected_violations": []
+  },
+  {
+    "id": "TEST-014",
+    "transcript": [
+      {"speaker": "agent", "text": "Stocks carry market risk."}
+    ],
+    "expected_violations": []
+  },
+  {
+    "id": "TEST-015",
+    "transcript": [
+      {"speaker": "customer", "text": "I need help with my account."},
+      {"speaker": "agent", "text": "Let me check that for you."}
+    ],
+    "expected_violations": []
+  },
+  {
+    "id": "TEST-016",
+    "transcript": [
+      {"speaker": "agent", "text": "Your refund request has been received."}
+    ],
+    "expected_violations": []
+  },
+  {
+    "id": "TEST-017",
+    "transcript": [
+      {"speaker": "agent", "text": "You can review the available investment options."}
+    ],
+    "expected_violations": []
+  },
+  {
+    "id": "TEST-018",
+    "transcript": [
+      {"speaker": "customer", "text": "I want to speak to a supervisor."},
+      {"speaker": "agent", "text": "I will transfer you to a representative."}
+    ],
+    "expected_violations": []
+  },
+  {
+    "id": "TEST-019",
+    "transcript": [
+      {"speaker": "agent", "text": "Your request is being processed."}
+    ],
+    "expected_violations": []
+  },
+  {
+    "id": "TEST-020",
+    "transcript": [
+      {"speaker": "agent", "text": "Investment performance depends on market conditions."}
+    ],
+    "expected_violations": []
+  }
+]

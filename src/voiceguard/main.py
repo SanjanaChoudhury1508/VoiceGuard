@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-
+from voiceguard.api.routes import router
 app = FastAPI(
     title="VoiceGuard",
     description=(
@@ -9,6 +9,7 @@ app = FastAPI(
     version="0.1.0",
 )
 
+app.include_router(router)
 
 @app.get("/")
 def root():
