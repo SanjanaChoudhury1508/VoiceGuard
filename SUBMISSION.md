@@ -1,9 +1,9 @@
 # Problem 4 – AI Voice Agent Safety & Invariant Verification
 
-**Candidate Name:** Sanjana Choudhury\
-**Institution & Roll Identifier:** [VIT-AP University | 23BCE8089]\
-**GitHub Repository Link:** [Public GitHub Repository URL]\
-**Target Commit Hash:** [Exact 7–40 character Git SHA]
+**Candidate Name:** Sanjana Choudhury
+**Institution & Roll Identifier:** VIT-AP University | 23BCE8089
+**GitHub Repository Link:** https://github.com/SanjanaChoudhury1508/VoiceGuard
+**Target Commit Hash:** 3b18726da4f8f34570db8b9cf37dc1b18f670178
 
 ## 1. Problem Definition
 
@@ -15,7 +15,7 @@ The current MVP processes text transcripts rather than raw audio and is not yet 
 
 1. A client submits a conversation using the FastAPI `/analyze` endpoint.
 2. Pydantic validates the request structure and transcript messages.
-3. A deterministic policy engine evaluates agent messages.
+3. A deterministic policy engine evaluates transcript messages for policy violations, including unsafe agent behavior.
 4. Detected violations are passed to a severity-weighted risk scorer.
 5. An invariant verifier checks consistency between violations and risk results.
 6. Sensitive information is redacted before persistence.
@@ -59,9 +59,9 @@ A local policy-engine benchmark (10,000 iterations) recorded:
 - Peak traced Python allocation delta: 2.03 KB
 - Current traced Python allocation delta: 0.03 KB
 
-These measurements cover the policy engine only, on a local single-process run. They exclude API, database, network, and concurrent-request overhead.
+These measurements cover the policy engine only, on a local single-process run. They exclude HTTP, SQLite, network, and concurrent-request overhead. Hardware specifications were not recorded; these are not end-to-end capacity measurements.
 
-Environment: Windows PowerShell, Python 3.13.4. These measurements exclude HTTP, SQLite, network, and concurrent-request overhead. Hardware specifications were not recorded. They are not end-to-end capacity measurements.
+Environment: Windows PowerShell, Python 3.13.4.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 
